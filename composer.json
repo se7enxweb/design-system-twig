@@ -73,6 +73,6 @@
         "allow-plugins": false
     },
     "replace": {
-        "ibexa/design-system-twig": "*"
+        "ibexa/design-system-twig": "^6.0"
     }
 }
