@@ -56,9 +56,15 @@ abstract class AbstractField
         $resolver->setAllowedTypes('helperTextExtra', 'array');
         $resolver->setAllowedTypes('required', 'bool');
 
-        $resolver->setNormalizer('labelExtra', static function (Options $options, array $attributes) {
-            return self::assertForbidden($attributes, ['for', 'required'], 'labelExtra');
-        });
+        $resolver->setNormalizer(
+            'labelExtra',
+            static function (
+                Options $options,
+                array $attributes
+            ): array {
+                return self::assertForbidden($attributes, ['for', 'required'], 'labelExtra');
+            }
+        );
 
         $this->configurePropsResolver($resolver);
 
@@ -80,10 +86,13 @@ abstract class AbstractField
      *
      * @return array<string, scalar>
      *
-     * @throws \Symfony\Component\OptionsResolver\Exception\InvalidOptionsException
+     * @throws InvalidOptionsException
      */
-    protected static function assertForbidden(array $attributes, array $forbidden, string $optionName): array
-    {
+    protected static function assertForbidden(
+        array $attributes,
+        array $forbidden,
+        string $optionName
+    ): array {
         $disallowedKeys = array_intersect(array_keys($attributes), $forbidden);
         if ($disallowedKeys) {
             throw new InvalidOptionsException(sprintf(

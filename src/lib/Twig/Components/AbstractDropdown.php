@@ -41,9 +41,7 @@ abstract class AbstractDropdown
     #[ExposeInTemplate('max_visible_items')]
     public int $maxVisibleItems = 10;
 
-    public function __construct(private readonly TranslatorInterface $translator)
-    {
-    }
+    public function __construct(private readonly TranslatorInterface $translator) {}
 
     /**
      * @param array<string, mixed> $props
@@ -117,14 +115,19 @@ abstract class AbstractDropdown
      *
      * @return array<int, TDropdownItem>
      */
-    private static function normalizeItems(Options $options, array $items): array
-    {
+    private static function normalizeItems(
+        Options $options,
+        array $items
+    ): array {
         $itemResolver = new OptionsResolver();
         $itemResolver
             ->setRequired(['id', 'label'])
             ->setAllowedTypes('id', ['int', 'string'])
-            ->setNormalizer('id', static fn (Options $itemOptions, int|string $id): string => (string) $id)
+            ->setNormalizer('id', static fn (Options $itemOptions, int | string $id): string => (string) $id)
             ->setAllowedTypes('label', 'string');
+
+        /** @var array<int, array{id: string, label: string}> $normalizedItems */
+        $normalizedItems = [];
 
         foreach ($items as $index => $item) {
             if (!is_array($item)) {
@@ -137,9 +140,13 @@ abstract class AbstractDropdown
                 );
             }
 
-            $items[$index] = $itemResolver->resolve($item);
+            /** @var array{id: string, label: string} $resolvedItem */
+            $resolvedItem = $itemResolver->resolve($item);
+
+            $items[$index] = $resolvedItem;
         }
 
+        /** @var array<int, array{id: string, label: string}> $items */
         return $items;
     }
 }
