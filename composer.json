@@ -1,12 +1,12 @@
 {
-    "name": "ibexa/design-system-twig",
+    "name": "se7enxweb/design-system-twig",
     "license": "(GPL-2.0-only or proprietary)",
     "type": "ibexa-bundle",
     "keywords": [
         "ibexa-dxp"
     ],
     "require": {
-        "php": ">=8.5",
+        "php": ">=8.4",
         "ibexa/core": "~6.0.x-dev",
         "ibexa/design-engine": "~6.0.x-dev",
         "symfony/config": "^8.1",
@@ -71,5 +71,8 @@
     "config": {
         "sort-packages": true,
         "allow-plugins": false
+    },
+    "replace": {
+        "ibexa/design-system-twig": "*"
     }
 }
