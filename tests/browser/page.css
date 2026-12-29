@@ -1,0 +1,21 @@
+/* Just enough to give the components their shape; the real style sheet belongs to another package. */
+[hidden] { display: none !important; }
+body { margin: 0; font: 16px/24px sans-serif; }
+svg { width: 16px; height: 16px; }
+.ids-accordion__content { display: none; height: 0; overflow: hidden; transition: height 0.2s; }
+.ids-accordion--is-animating .ids-accordion__content { display: block; }
+.ids-accordion--is-expanded .ids-accordion__content { display: block; height: auto; }
+.ids-dropdown__items { box-sizing: border-box; margin: 0; max-height: calc(36px * var(--max-visible-items)); overflow-y: auto; padding: 0; }
+.ids-dropdown__item { height: 36px; }
+.ids-dropdown__items-container { background: white; border: 1px solid; box-sizing: border-box; margin: 4px 0; max-width: var(--ids-dropdown-available-width); }
+.ids-dropdown__selection-info { flex: 1; min-width: 0; }
+.ids-dropdown__widget { align-items: center; border: 1px solid; display: flex; height: 40px; }
+.ids-input-text { position: relative; }
+.ids-input-text__action--hidden { display: none; }
+.ids-input-text__actions { display: flex; height: 100%; position: absolute; right: 0; top: 0; }
+.ids-overflow-list { contain: inline-size; overflow: hidden; }
+.ids-overflow-list__items { display: flex; overflow: hidden; }
+.ids-overflow-list__items > * { display: flex; flex-shrink: 0; }
+.ids-overflow-list__items--shrink-first > :first-child { flex-shrink: 1; min-width: 0; }
+.ids-toggle__source { height: 0; opacity: 0; overflow: hidden; width: 0; }
+.ids-toggle__widget { background: silver; height: 24px; width: 48px; }

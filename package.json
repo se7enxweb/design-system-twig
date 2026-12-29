@@ -1,0 +1,17 @@
+{
+    "name": "design-system-twig-tests",
+    "description": "Tools to check the scripts of this package. Projects do not install them.",
+    "private": true,
+    "license": "GPL-2.0-or-later",
+    "scripts": {
+        "check-types": "tsc",
+        "test": "php tests/browser/render.php && playwright test"
+    },
+    "devDependencies": {
+        "@playwright/test": "1.52.0",
+        "@popperjs/core": "^2.11.8",
+        "@types/node": "^22.0.0",
+        "esbuild": "^0.25.0",
+        "typescript": "^5.8.0"
+    }
+}
