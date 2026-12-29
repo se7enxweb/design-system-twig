@@ -1,0 +1,9 @@
+{# Prints HTML attributes: true gives name="name", false and null leave the attribute out. #}
+{% macro attributes(list, do_not_escape = false) %}
+    {%- for name, value in list -%}
+        {%- if value is not same as(false) and value is not null -%}
+            {%- set text = value is same as(true) ? name : value -%}
+            {{- ' ' ~ name }}="{{ do_not_escape ? text|raw : text }}"
+        {%- endif -%}
+    {%- endfor -%}
+{% endmacro %}
