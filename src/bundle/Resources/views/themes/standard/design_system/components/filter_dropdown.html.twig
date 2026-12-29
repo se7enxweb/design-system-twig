@@ -1,0 +1,46 @@
+{%- extends '@ibexadesign/design_system/partials/dropdown.html.twig' -%}
+
+{%- set kind = 'filter' -%}
+{%- set kind_class = "ids-dropdown--filter ids-dropdown--filter-#{type}" ~ (is_empty ? '' : ' ids-dropdown--selected') -%}
+{%- set is_small = type == constant('TYPE_MORE_FILTERS_SMALL', this) -%}
+{%- set has_filter_icon = is_small or type == constant('TYPE_MORE_FILTERS', this) -%}
+
+{% block widget %}
+    <button
+        type="button"
+        class="ids-dropdown__trigger"
+        data-label="{{ label }}"
+        aria-expanded="false"
+        aria-controls="{{ panel_id }}"
+        {% if is_small %}aria-label="{{ label }}"{% endif %}
+    >
+        {% if has_filter_icon %}
+            <span class="ids-dropdown__trigger-icon">{{ component('ibexa:icon', {name: 'filters', size: 'small'}) }}</span>
+        {% endif %}
+        {% if not is_small %}
+            <span class="ids-dropdown__trigger-label">{{ label }}{{ summary == 'label' ? ':' }}</span>
+        {% endif %}
+        <span class="ids-dropdown__value"{{ summary == 'label' ? '' : ' hidden' }}>
+            {{- summary == 'label' ? selected_items|first.label -}}
+        </span>
+        <span class="ids-dropdown__counter"{{ summary == 'count' ? '' : ' hidden' }}>{{ selected_items|length }}</span>
+        {% if not has_filter_icon %}
+            <span class="ids-dropdown__chevron">
+                {{- component('ibexa:icon', {name: 'arrow-chevron-down', size: 'small'}) -}}
+            </span>
+        {% endif %}
+    </button>
+{% endblock %}
+
+{% block footer %}
+    <div class="ids-dropdown__footer">
+        <hr class="ids-dropdown__divider">
+        {{ component('ibexa:button', {
+            type: 'tertiary',
+            size: 'small',
+            label: 'ibexa.filter_dropdown.clear.label'|trans({}, 'ibexa_design_system_twig'),
+            class: 'ids-dropdown__clear-btn',
+            disabled: is_empty,
+        }) }}
+    </div>
+{% endblock %}

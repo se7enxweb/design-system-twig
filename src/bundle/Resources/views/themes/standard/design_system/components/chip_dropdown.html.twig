@@ -1,0 +1,15 @@
+{%- extends '@ibexadesign/design_system/partials/dropdown.html.twig' -%}
+
+{%- set kind = 'chip' -%}
+{%- set kind_class = "ids-dropdown--chip ids-dropdown--chip-#{size}" -%}
+
+{% block widget_start %}
+    {% if icon is not empty %}
+        <span class="ids-dropdown__icon">{{ component('ibexa:icon', {name: icon, size: 'small'}) }}</span>
+    {% endif %}
+    {% if label is not empty %}
+        <div class="ids-dropdown__label">{{ label }}</div>
+    {% endif %}
+{% endblock %}
+
+{% block selection %}{{ selected_label }}{% endblock %}
