@@ -1,0 +1,9 @@
+{%- extends '@ibexadesign/design_system/partials/field.html.twig' -%}
+
+{%- set field_class = 'ids-field--input-text ids-input-text-field' -%}
+
+{% block source %}
+    {{ component('ibexa:input_text:input', {
+        'aria-describedby': has_helper_text ? helper_text_properties.id : false,
+    }|merge(input_properties)) }}
+{% endblock %}

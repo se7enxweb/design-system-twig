@@ -1,0 +1,10 @@
+{%- extends '@ibexadesign/design_system/partials/list_field.html.twig' -%}
+
+{%- set list_class = 'ids-checkboxes-list-field' -%}
+{%- set group_role = 'group' -%}
+
+{% block items %}
+    {% for item in list_items %}
+        <twig:ibexa:checkbox:field {{ ...item.properties }}>{{ item.label }}</twig:ibexa:checkbox:field>
+    {% endfor %}
+{% endblock %}

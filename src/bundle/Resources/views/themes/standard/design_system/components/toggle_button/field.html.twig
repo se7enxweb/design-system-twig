@@ -1,0 +1,9 @@
+{%- extends '@ibexadesign/design_system/partials/field.html.twig' -%}
+
+{%- set field_class = 'ids-field--toggle ids-toggle-field' -%}
+
+{% block source %}
+    {{ component('ibexa:toggle_button:input', {
+        'aria-describedby': has_helper_text ? helper_text_properties.id : false,
+    }|merge(input_properties)) }}
+{% endblock %}

@@ -1,0 +1,10 @@
+{%- extends '@ibexadesign/design_system/partials/list_field.html.twig' -%}
+
+{%- set list_class = 'ids-radio-buttons-list-field' -%}
+{%- set group_role = 'radiogroup' -%}
+
+{% block items %}
+    {% for item in list_items %}
+        <twig:ibexa:radio_button:field {{ ...item.properties }}>{{ item.label }}</twig:ibexa:radio_button:field>
+    {% endfor %}
+{% endblock %}

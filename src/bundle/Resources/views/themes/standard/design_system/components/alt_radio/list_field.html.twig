@@ -1,0 +1,10 @@
+{%- extends '@ibexadesign/design_system/partials/list_field.html.twig' -%}
+
+{%- set list_class = 'ids-alt-radio-list-field' -%}
+{%- set group_role = 'radiogroup' -%}
+
+{% block items %}
+    {% for item in list_items %}
+        {{ component('ibexa:alt_radio:input', item.properties) }}
+    {% endfor %}
+{% endblock %}

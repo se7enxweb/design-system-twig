@@ -1,0 +1,24 @@
+<?php
+
+/**
+ * @copyright Copyright (C) 7x. All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
+declare(strict_types=1);
+
+namespace Ibexa\DesignSystemTwig\Twig\Components\InputText;
+
+use Ibexa\DesignSystemTwig\Twig\Components\AbstractInputField;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
+
+#[AsTwigComponent('ibexa:input_text:field')]
+final class Field extends AbstractInputField
+{
+    protected function defineProperties(OptionsResolver $resolver): void
+    {
+        parent::defineProperties($resolver);
+
+        $resolver->define('id')->required()->allowedTypes('string')->allowedValues(self::isNotBlank(...));
+    }
+}
