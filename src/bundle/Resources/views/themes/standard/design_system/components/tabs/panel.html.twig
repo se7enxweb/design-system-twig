@@ -1,0 +1,9 @@
+<div{{ attributes.defaults({
+    id,
+    class: html_classes('ids-tabs__panel', {'ids-tabs__panel--selected': is_selected}),
+    role: 'tabpanel',
+    'aria-labelledby': labelled_by ?: false,
+    hidden: not is_selected,
+}) }}>
+    {%- block content %}{% endblock -%}
+</div>

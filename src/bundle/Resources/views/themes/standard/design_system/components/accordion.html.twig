@@ -1,0 +1,24 @@
+<div{{ attributes.defaults({
+    'data-ids-twig': true,
+    class: html_classes('ids-accordion', {'ids-accordion--is-expanded': initially_expanded}),
+}) }}>
+    <div class="ids-accordion__header">
+        <div class="ids-accordion__header-content">
+            {%- block header %}{% endblock -%}
+        </div>
+        {{ component('ibexa:expander', {
+            type: expander_type,
+            isExpanded: initially_expanded,
+            hasIcon: expander_has_icon,
+            hasLabel: expander_has_label,
+            expandLabel: expander_expand_label
+                ?: 'ibexa.expander.label.expand'|trans({}, 'ibexa_design_system_twig'),
+            collapseLabel: expander_collapse_label
+                ?: 'ibexa.expander.label.collapse'|trans({}, 'ibexa_design_system_twig'),
+        }) }}
+    </div>
+    <div class="ids-accordion__content">
+        {%- block content %}{% endblock -%}
+    </div>
+</div>
+{{ encore_entry_script_tags('ibexa-design-system-accordion-js', null, 'ibexa') }}

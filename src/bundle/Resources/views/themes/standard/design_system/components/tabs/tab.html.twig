@@ -1,0 +1,25 @@
+{%- set content %}{% block content %}{{ label }}{% endblock %}{% endset -%}
+{%- set tag = href is empty ? 'button' : 'a' -%}
+
+<li class="{{ html_classes('ids-tabs__item', item_class) }}" role="presentation">
+    <{{ tag }}{{ attributes.defaults({
+        href: href ?: false,
+        type: href is empty ? 'button' : false,
+        class: html_classes('ids-tabs__tab', {
+            'ids-tabs__tab--selected': is_selected,
+            'ids-tabs__tab--error': has_error,
+            'ids-tabs__tab--disabled': is_disabled,
+        }),
+        role: 'tab',
+        tabindex: is_selected ? '0' : '-1',
+        'aria-selected': is_selected ? 'true' : 'false',
+        'aria-controls': panel_id ?: false,
+        'aria-disabled': is_disabled and href is not empty ? 'true' : false,
+        disabled: is_disabled and href is empty,
+    }) }}>
+        <span class="ids-tabs__tab-label" data-label="{{ this.toPlainText(content) }}">{{ content|trim|raw }}</span>
+        {% if has_error %}
+            {{ component('ibexa:icon', {name: 'alert-error', size: 'tiny-small', class: 'ids-tabs__tab-error-icon'}) }}
+        {% endif %}
+    </{{ tag }}>
+</li>

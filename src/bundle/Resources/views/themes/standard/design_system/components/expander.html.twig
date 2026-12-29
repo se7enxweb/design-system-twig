@@ -1,0 +1,20 @@
+{%- set current_label = is_expanded ? collapse_label : expand_label -%}
+{{ component('ibexa:button', {
+    type: 'tertiary-alt',
+    size: 'small',
+    icon: has_icon ? (type == 'caret' ? 'arrow-caret-down' : 'arrow-chevron-down') : '',
+    icon_position: 'end',
+    label: has_label ? current_label : '',
+    attributes: attributes.defaults({
+        class: html_classes('ids-expander', {
+            'ids-expander--has-label': has_label,
+            'ids-expander--has-icon': has_icon,
+            'ids-expander--is-expanded': is_expanded,
+        }),
+        'data-expand-label': expand_label,
+        'data-collapse-label': collapse_label,
+        'aria-expanded': is_expanded ? 'true' : 'false',
+        'aria-label': has_label ? false : (current_label ?: false),
+    }).all,
+}) }}
+{{ encore_entry_script_tags('ibexa-design-system-expander-js', null, 'ibexa') }}
