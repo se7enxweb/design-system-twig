@@ -1,0 +1,65 @@
+{%- set is_password = type == 'password' and not has_search_action -%}
+{%- set has_search_button = type != 'password' and has_search_action -%}
+
+<div{{ attributes.only('data-ids-custom-init').defaults({
+    'data-ids-twig': true,
+    class: html_classes('ids-input-text', root_class),
+}) }}>
+    <div class="ids-input-text__source">
+        <input{{ attributes.without('data-ids-custom-init').defaults({
+            type,
+            class: html_classes('ids-input', "ids-input--#{type}", "ids-input--#{size}", {
+                'ids-input--disabled': disabled,
+                'ids-input--error': error,
+                'ids-input--required': required,
+            }),
+            disabled,
+            required,
+        }) }}>
+    </div>
+    <div class="ids-input-text__actions">
+        <div class="{{ html_classes('ids-input-text__action', {
+            'ids-input-text__action--hidden': attributes.all.value|default('') is same as(''),
+        }) }}">
+            {{ component('ibexa:ui:clear_button', {disabled, send_form_after_clearing}) }}
+        </div>
+        {% if is_password %}
+            {% set label = 'ibexa.show-password.label'|trans({}, 'ibexa_design_system_twig') %}
+            <div class="ids-input-text__action">
+                <button
+                    type="button"
+                    class="ids-btn ids-btn--tertiary-alt ids-btn--small ids-btn--icon-only ids-input-text__password-toggler"
+                    title="{{ label }}"
+                    aria-label="{{ label }}"
+                    aria-pressed="false"
+                    {{ disabled ? 'disabled' }}
+                >
+                    <span class="ids-input-text__password-icon--show">
+                        {{- component('ibexa:icon', {name: 'visibility', size: 'small'}) -}}
+                    </span>
+                    <span class="ids-input-text__password-icon--hide" hidden>
+                        {{- component('ibexa:icon', {name: 'visibility-hidden', size: 'small'}) -}}
+                    </span>
+                </button>
+            </div>
+        {% endif %}
+        {% if has_search_button %}
+            {% set label = 'ibexa.search-button.label'|trans({}, 'ibexa_design_system_twig') %}
+            <div class="ids-input-text__action">
+                {{ component('ibexa:button', {
+                    htmlType: search_button_type,
+                    type: 'tertiary-alt',
+                    size: 'small',
+                    icon: 'search',
+                    disabled,
+                    class: 'ids-input-text__search-btn',
+                    title: label,
+                    'aria-label': label,
+                }) }}
+            </div>
+        {% endif %}
+        {% if actions_after is not empty %}
+            <div class="ids-input-text__action ids-input-text__action--custom">{{ actions_after|raw }}</div>
+        {% endif %}
+    </div>
+</div>

@@ -1,0 +1,37 @@
+{%- set label_on = on_label ?? 'ids.toggle.label.on'|trans({}, 'ibexa_design_system_twig') -%}
+{%- set label_off = off_label ?? 'ids.toggle.label.off'|trans({}, 'ibexa_design_system_twig') -%}
+
+<div{{ attributes.defaults({
+    'data-ids-twig': true,
+    class: html_classes('ids-toggle', "ids-toggle--#{size}", {
+        'ids-toggle--checked': checked,
+        'ids-toggle--disabled': disabled,
+    }),
+}) }}>
+    <div class="ids-toggle__source">
+        {% block input %}
+            {{ component('ibexa:checkbox:input', {
+                id,
+                name,
+                value,
+                checked,
+                disabled,
+                error,
+                required,
+                size,
+                inputClass: input_class,
+                'data-ids-custom-init': true,
+            }) }}
+        {% endblock %}
+    </div>
+    <div class="ids-toggle__widget" role="button" aria-hidden="true">
+        <div class="ids-toggle__indicator"></div>
+    </div>
+    {{ component('ibexa:choice_input_label', {
+        for: id,
+        content: checked ? label_on : label_off,
+        class: 'ids-toggle__label',
+        'data-ids-label-on': label_on,
+        'data-ids-label-off': label_off,
+    }) }}
+</div>
