@@ -1,0 +1,74 @@
+{
+    "name": "se7enxweb/design-system-twig",
+    "description": "Twig components of the Exponential Platform administration interface",
+    "license": "GPL-2.0-or-later",
+    "type": "ibexa-bundle",
+    "keywords": ["exponential-platform", "design-system", "twig", "symfony-bundle"],
+    "homepage": "https://github.com/se7enxweb/design-system-twig",
+    "authors": [
+        {
+            "name": "7x",
+            "homepage": "https://se7enx.com"
+        }
+    ],
+    "replace": {
+        "ibexa/design-system-twig": "^6.0"
+    },
+    "require": {
+        "php": ">=8.4",
+        "se7enxweb/design-engine": "^6.0",
+        "symfony/config": "^8.1",
+        "symfony/dependency-injection": "^8.1",
+        "symfony/http-kernel": "^8.1",
+        "symfony/options-resolver": "^8.1",
+        "symfony/translation-contracts": "^3.6",
+        "symfony/uid": "^8.1",
+        "symfony/ux-twig-component": "^2.32",
+        "symfony/webpack-encore-bundle": "^2.2",
+        "twig/html-extra": "^3.20",
+        "twig/twig": "^3.20"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "ibexa/jms-translation-bundle": "^3.0",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpunit/phpunit": "^11.5",
+        "se7enxweb/exponential-platform-dxp-core": "^6.0",
+        "symfony/css-selector": "^8.1",
+        "symfony/dom-crawler": "^8.1",
+        "symfony/framework-bundle": "^8.1",
+        "symfony/translation": "^8.1",
+        "symfony/twig-bundle": "^8.1",
+        "symfony/yaml": "^8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ibexa\\Bundle\\DesignSystemTwig\\": "src/bundle/",
+            "Ibexa\\DesignSystemTwig\\": "src/lib/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ibexa\\Tests\\DesignSystemTwig\\": "tests/lib/",
+            "Ibexa\\Tests\\Integration\\DesignSystemTwig\\": "tests/integration/"
+        }
+    },
+    "scripts": {
+        "check-cs": "php-cs-fixer fix --dry-run --diff",
+        "fix-cs": "php-cs-fixer fix",
+        "phpstan": "phpstan analyse",
+        "test": "phpunit"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-6.x": "6.0.x-dev"
+        }
+    },
+    "config": {
+        "allow-plugins": false,
+        "sort-packages": true
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
