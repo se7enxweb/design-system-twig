@@ -1,0 +1,8 @@
+<div{{ attributes.defaults({
+    'data-ids-max-badge-value': max_value,
+    'data-ids-variant': variant,
+    class: html_classes('ids-badge', {
+        'ids-badge--small': size == 'small',
+        'ids-badge--stretched': is_stretched,
+    }),
+}) }}>{{ formatted_value }}</div>

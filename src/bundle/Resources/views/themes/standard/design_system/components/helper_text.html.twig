@@ -1,0 +1,24 @@
+{%- set message %}{% block content %}{% endblock %}{% endset -%}
+{%- set icons = {default: 'info-circle', error: 'alert-error'} -%}
+
+{%- if message|trim is not empty -%}
+    <div{{ attributes.defaults({class: "ids-helper-text ids-helper-text--#{type}"}) }}>
+        {% block helper_text_inner %}
+            {% block icon_outer %}
+                <div class="ids-helper-text__icon-wrapper">
+                    {% block icon_inner %}
+                        {{ component('ibexa:icon', {name: icons[type], size: 'tiny-small', class: 'ids-helper-text__icon'}) }}
+                    {% endblock %}
+                    {% for icon_type, name in icons %}
+                        <template class="ids-helper-text__icon-template" data-ids-type="{{ icon_type }}">
+                            {{- component('ibexa:icon', {name, size: 'tiny-small', class: 'ids-helper-text__icon'}) -}}
+                        </template>
+                    {% endfor %}
+                </div>
+            {% endblock %}
+            {% block content_outer %}
+                <div class="ids-helper-text__content-wrapper">{{ message }}</div>
+            {% endblock %}
+        {% endblock %}
+    </div>
+{%- endif -%}
