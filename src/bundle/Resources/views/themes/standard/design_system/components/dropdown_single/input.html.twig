@@ -1,0 +1,6 @@
+{%- extends '@ibexadesign/design_system/partials/dropdown.html.twig' -%}
+
+{%- set kind = 'single' -%}
+{%- set kind_class = "ids-dropdown--#{size} ids-dropdown--single" -%}
+
+{% block selection %}{{ selected_label }}{% endblock %}

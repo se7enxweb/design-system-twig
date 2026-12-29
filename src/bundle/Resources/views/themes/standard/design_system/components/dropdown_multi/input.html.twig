@@ -1,0 +1,23 @@
+{%- extends '@ibexadesign/design_system/partials/dropdown.html.twig' -%}
+
+{%- set kind = 'multi' -%}
+{%- set kind_class = "ids-dropdown--#{size} ids-dropdown--multi" -%}
+
+{% block selection %}
+    <twig:ibexa:overflow_list :items="selected_items" :itemTemplateProps="['id', 'label']">
+        <twig:block name="item">
+            <twig:ibexa:chip class="ids-dropdown__selected-item" data-id="{{ item.id }}" :disabled="disabled">
+                {{- item.label -}}
+            </twig:ibexa:chip>
+        </twig:block>
+        <twig:block name="more_item">
+            <twig:ibexa:chip
+                class="ids-dropdown__selected-item ids-dropdown__selected-item--more"
+                :isDeletable="false"
+                :disabled="disabled"
+            >
+                {{- '+' ~ hidden_count -}}
+            </twig:ibexa:chip>
+        </twig:block>
+    </twig:ibexa:overflow_list>
+{% endblock %}
