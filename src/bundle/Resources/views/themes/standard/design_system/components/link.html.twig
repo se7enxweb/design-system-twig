@@ -1,0 +1,35 @@
+{%- set content -%}
+    {%- if block('content') is defined %}{{ block('content') }}{% endif -%}
+{%- endset -%}
+{%- if content|trim is empty %}{% set content %}{{ label }}{% endset %}{% endif -%}
+{%- set is_button = variant == 'button' -%}
+{%- set has_icon = is_button and (icon is not empty or icon_url is not empty) -%}
+{%- set is_icon_only = has_icon and this.toPlainText(content) is empty -%}
+
+<a{{ attributes.defaults({
+    href,
+    class: html_classes({
+        'ids-link': not is_button,
+        ("ids-btn ids-btn--#{type} ids-btn--#{size}"): is_button,
+        'ids-btn--icon-only': is_icon_only,
+        'ids-link--disabled': disabled,
+    }),
+    'aria-disabled': disabled ? 'true' : 'false',
+}) }}>
+    {%- if is_button -%}
+        {%- block link_button_inner -%}
+            {%- if has_icon -%}
+                <div class="ids-btn__icon">
+                    {{- component('ibexa:icon', {name: icon, path: icon_url, size: 'small'}) -}}
+                </div>
+            {%- endif -%}
+            {%- if not is_icon_only -%}
+                <div class="ids-btn__label">{{ content|trim|raw }}</div>
+            {%- endif -%}
+        {%- endblock -%}
+    {%- else -%}
+        {%- block link_text_inner -%}
+            {{ content|trim|raw }}
+        {%- endblock -%}
+    {%- endif -%}
+</a>

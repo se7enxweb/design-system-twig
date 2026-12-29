@@ -1,0 +1,5 @@
+<label{{ attributes.defaults({
+    class: html_classes('ids-label', {'ids-label--required': required, 'ids-label--error': error}),
+}) }}>
+    {%- block content %}{% endblock -%}
+</label>
