@@ -1,0 +1,19 @@
+<div{{ attributes.defaults({
+    class: html_classes('ids-chip', {'ids-chip--error': error, 'ids-chip--disabled': disabled}),
+    tabindex: disabled ? '-1' : '0',
+    'aria-disabled': disabled ? 'true' : 'false',
+}) }}>
+    <div class="ids-chip__content">
+        {%- block content %}{% endblock -%}
+    </div>
+    {% if is_deletable %}
+        {{ component('ibexa:button', {
+            type: 'tertiary-alt',
+            size: 'small',
+            icon: 'discard',
+            disabled,
+            class: 'ids-chip__delete',
+            'aria-label': 'ibexa.chip.delete-btn.label'|trans({}, 'ibexa_design_system_twig'),
+        }) }}
+    {% endif %}
+</div>

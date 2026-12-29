@@ -1,0 +1,30 @@
+{%- set description %}{% block content %}{% endblock %}{% endset -%}
+{%- set action_buttons %}{% block actions %}{% endblock %}{% endset -%}
+
+<div{{ attributes.defaults({
+    'data-ids-twig': true,
+    role: resolved_role,
+    class: "ids-alert ids-alert--#{type} ids-alert--#{variant}",
+}) }}>
+    {{ component('ibexa:icon', {name: icon_name, path: icon_path, size: 'small', class: 'ids-alert__icon'}) }}
+    <div class="ids-alert__content">
+        {% if title|trim is not empty %}
+            <div class="ids-alert__title">{{ title }}</div>
+        {% endif %}
+        {% if description|trim is not empty %}
+            <div class="ids-alert__description">{{ description }}</div>
+        {% endif %}
+        {% if action_buttons|trim is not empty %}
+            <div class="ids-alert__actions">{{ action_buttons }}</div>
+        {% endif %}
+    </div>
+    {% if is_dismissible %}
+        {{ component('ibexa:button', {
+            type: 'tertiary-alt',
+            size: 'small',
+            icon: 'discard',
+            class: 'ids-alert__close-btn',
+            'aria-label': 'ibexa.alert.close-btn.label'|trans({}, 'ibexa_design_system_twig'),
+        }) }}
+    {% endif %}
+</div>

@@ -1,0 +1,20 @@
+{%- set has_custom_colors = this.hasCustomColors -%}
+{%- set style = [has_custom_colors ? this.customStyle, attributes.all.style|default('')]|filter(part => part)|join(' ') -%}
+
+<div{{ attributes.without('style').defaults({
+    class: html_classes('ids-tag', "ids-tag--#{type}", "ids-tag--#{size}", {
+        'ids-tag--dark': isDark,
+        'ids-tag--custom-colors': has_custom_colors,
+    }),
+    style: style ?: false,
+}) }}>
+    {% if this.isGhost %}
+        <div class="ids-tag__ghost-dot"></div>
+    {% endif %}
+    {% if icon is not empty %}
+        <div class="ids-tag__icon">{{ component('ibexa:icon', {name: icon, size: 'small'}) }}</div>
+    {% endif %}
+    <div class="ids-tag__content">
+        {%- block content %}{% endblock -%}
+    </div>
+</div>
