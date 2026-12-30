@@ -15,6 +15,8 @@ test('removes alerts and chips unless a listener cancels it', async ({ page }) =
         document.querySelector('#alert')!.addEventListener('ids:alert:dismiss:before', cancel, { once: true });
         document.querySelector('#chip')!.addEventListener('ids:chip:delete:before', cancel, { once: true });
         new window.api.Chip(document.querySelector<HTMLElement>('#chip')!).init();
+        // A click that closes something must not reach the elements around it
+        document.body.addEventListener('click', () => document.body.classList.add('is-clicked'));
     });
 
     const alert = page.locator('#alert');
@@ -31,6 +33,7 @@ test('removes alerts and chips unless a listener cancels it', async ({ page }) =
     await expect(alert).toHaveCount(0);
     await expect(chip).toHaveCount(0);
     expect(await takeEvents(page)).toEqual(['ids:alert:dismiss:before', 'ids:alert:dismiss:after', 'ids:chip:delete:before']);
+    await expect(page.locator('body')).not.toHaveClass(/is-clicked/);
 });
 
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {

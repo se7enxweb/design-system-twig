@@ -50,7 +50,7 @@
         {%- if kind in ['single', 'chip'] -%}
             {{ component('ibexa:icon', {
                 name: kind == 'chip' ? 'form-check' : 'check-circle',
-                size: 'tiny-small',
+                size: kind == 'chip' ? 'small' : 'tiny-small',
                 class: 'ids-dropdown__item-check',
                 hidden: not is_selected,
             }) }}

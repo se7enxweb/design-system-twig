@@ -22,7 +22,10 @@ export default class Chip extends Component {
             return;
         }
 
-        this.listen(deleteButton, 'click', () => this.delete());
+        this.listen(deleteButton, 'click', (event) => {
+            event.stopPropagation();
+            this.delete();
+        });
         this.listen<KeyboardEvent>(this.getContainer(), 'keydown', (event) => {
             const isDeleteKey = event.key === 'Delete' || event.key === 'Backspace';
 

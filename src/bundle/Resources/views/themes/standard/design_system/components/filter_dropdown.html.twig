@@ -3,6 +3,7 @@
 {%- set kind = 'filter' -%}
 {%- set kind_class = "ids-dropdown--filter ids-dropdown--filter-#{type}" ~ (is_empty ? '' : ' ids-dropdown--selected') -%}
 {%- set is_small = type == constant('TYPE_MORE_FILTERS_SMALL', this) -%}
+{%- set panel_attributes = {role: 'group', 'aria-label': label} -%}
 {%- set has_filter_icon = is_small or type == constant('TYPE_MORE_FILTERS', this) -%}
 
 {% block widget %}
@@ -36,8 +37,9 @@
     <div class="ids-dropdown__footer">
         <hr class="ids-dropdown__divider">
         {{ component('ibexa:button', {
-            type: 'tertiary',
+            type: 'tertiary-alt',
             size: 'small',
+            icon: 'discard',
             label: 'ibexa.filter_dropdown.clear.label'|trans({}, 'ibexa_design_system_twig'),
             class: 'ids-dropdown__clear-btn',
             disabled: is_empty,

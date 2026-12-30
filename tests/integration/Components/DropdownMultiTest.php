@@ -37,6 +37,7 @@ final class DropdownMultiTest extends ComponentTestCase
 
         $more = $items->filter('.ids-dropdown__selected-item--more');
         self::assertCount(0, $more->filter('button'));
+        self::assertNotNull($more->attr('hidden'));
     }
 
     public function testPatterns(): void
@@ -47,6 +48,7 @@ final class DropdownMultiTest extends ComponentTestCase
         self::assertNotNull($dropdown->filter('.ids-dropdown__selection-info-items')->attr('hidden'));
         self::assertSame('{{ id }}', $templates->eq(0)->filter('.ids-chip')->attr('data-id'));
         self::assertSame('{{ label }}', $templates->eq(0)->filter('.ids-chip__content')->html());
+        self::assertNull($templates->eq(1)->filter('.ids-chip')->attr('hidden'));
         self::assertSame('+{{ hidden_count }}', $templates->eq(1)->filter('.ids-chip__content')->html());
         self::assertSame(
             '{{ id }}',

@@ -20,7 +20,10 @@ export class Alert extends Component {
         const closeButton = this.getContainer().querySelector('.ids-alert__close-btn');
 
         if (closeButton) {
-            this.listen(closeButton, 'click', () => this.dismiss());
+            this.listen(closeButton, 'click', (event) => {
+                event.stopPropagation();
+                this.dismiss();
+            });
         }
     }
 }

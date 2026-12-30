@@ -10,10 +10,9 @@ namespace Ibexa\DesignSystemTwig\Twig\Components;
 
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
-use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
 
 /**
- * A small dropdown for toolbars. It never has a search field.
+ * A small dropdown for toolbars. It has a search field only if not all items are visible at once.
  */
 #[AsTwigComponent('ibexa:chip_dropdown')]
 final class ChipDropdown extends AbstractSingleDropdown
@@ -21,12 +20,6 @@ final class ChipDropdown extends AbstractSingleDropdown
     public string $label;
 
     public string $icon;
-
-    #[ExposeInTemplate('is_search_visible')]
-    public function isSearchVisible(): bool
-    {
-        return false;
-    }
 
     protected function defineProperties(OptionsResolver $resolver): void
     {

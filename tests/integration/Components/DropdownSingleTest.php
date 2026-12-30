@@ -35,10 +35,11 @@ final class DropdownSingleTest extends ComponentTestCase
         self::assertSame(['button', '0', 'false'], $widget->extract(['role', 'tabindex', 'aria-expanded'])[0]);
         self::assertSame($dropdown->filter('.ids-dropdown__items-container')->attr('id'), $widget->attr('aria-controls'));
         self::assertClasses(
-            'ids-btn ids-btn--tertiary-alt ids-btn--small ids-btn--icon-only ids-expander ids-expander--has-icon',
+            'ids-btn ids-btn--tertiary-alt ids-btn--small ids-btn--icon-only ids-expander ids-expander--has-icon ids-expander--has-label',
             $widget->filter('.ids-dropdown__expander > .ids-expander')
         );
         self::assertSame('-1', $widget->filter('.ids-expander')->attr('tabindex'));
+        self::assertCount(0, $widget->filter('.ids-expander .ids-btn__label'));
 
         $list = $dropdown->filter('.ids-dropdown__items-container[hidden] > ul.ids-dropdown__items');
         self::assertSame('--max-visible-items: 10', $list->attr('style'));

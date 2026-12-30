@@ -20,11 +20,11 @@ final class SpecialDropdownTest extends ComponentTestCase
     public function testChipDropdown(): void
     {
         $dropdown = self::render(
-            '<twig:ibexa:chip_dropdown name="a" value="2" label="Number:" icon="add" size="small" :maxVisibleItems="1" :items="items" />',
+            '<twig:ibexa:chip_dropdown name="a" value="2" label="Number:" icon="add" size="small" :items="items" />',
             ['items' => self::ITEMS]
         );
 
-        self::assertClasses('ids-dropdown ids-dropdown--chip ids-dropdown--chip-small', $dropdown);
+        self::assertClasses('ids-dropdown ids-dropdown--small ids-dropdown--chip ids-dropdown--chip-small', $dropdown);
         self::assertCount(0, $dropdown->filter('.ids-dropdown__search'));
 
         $widget = $dropdown->filter('.ids-dropdown__widget');
@@ -39,6 +39,15 @@ final class SpecialDropdownTest extends ComponentTestCase
             '#form-check',
             (string)$dropdown->filter('.ids-dropdown__item--selected .ids-dropdown__item-check use')->attr('xlink:href')
         );
+        self::assertCount(2, $dropdown->filter('.ids-dropdown__items .ids-dropdown__item-check.ids-icon--small'));
+    }
+
+    public function testChipDropdownWithSearch(): void
+    {
+        $dropdown = self::render('<twig:ibexa:chip_dropdown name="a" :maxVisibleItems="1" :items="items" />', ['items' => self::ITEMS]);
+
+        self::assertClasses('ids-dropdown ids-dropdown--medium ids-dropdown--chip ids-dropdown--chip-medium', $dropdown);
+        self::assertCount(1, $dropdown->filter('.ids-dropdown__search:not([hidden]) input[name="dropdown-search"]'));
     }
 
     /**
@@ -73,6 +82,9 @@ final class SpecialDropdownTest extends ComponentTestCase
 
         $clearButton = $dropdown->filter('.ids-dropdown__items-container > .ids-dropdown__footer .ids-dropdown__clear-btn');
         self::assertSame('Clear', $clearButton->text());
+        self::assertClasses('ids-btn ids-btn--tertiary-alt ids-btn--small ids-dropdown__clear-btn', $clearButton);
+        self::assertStringEndsWith('#discard', (string)$clearButton->filter('use')->attr('xlink:href'));
+        self::assertSame(['group', 'Filter'], $dropdown->filter('.ids-dropdown__items-container')->extract(['role', 'aria-label'])[0]);
         self::assertSame($value === [], $clearButton->attr('disabled') !== null);
     }
 

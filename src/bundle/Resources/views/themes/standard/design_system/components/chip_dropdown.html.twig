@@ -1,7 +1,7 @@
 {%- extends '@ibexadesign/design_system/partials/dropdown.html.twig' -%}
 
 {%- set kind = 'chip' -%}
-{%- set kind_class = "ids-dropdown--chip ids-dropdown--chip-#{size}" -%}
+{%- set kind_class = "ids-dropdown--#{size} ids-dropdown--chip ids-dropdown--chip-#{size}" -%}
 
 {% block widget_start %}
     {% if icon is not empty %}

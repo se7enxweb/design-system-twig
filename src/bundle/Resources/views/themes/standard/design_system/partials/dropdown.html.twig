@@ -47,12 +47,19 @@
                 </div>
             </div>
             <div class="ids-dropdown__expander">
-                {{ component('ibexa:expander', {type: 'chevron', hasLabel: false, tabindex: '-1', 'aria-hidden': 'true'}) }}
+                {# The class keeps the distance between the text and the arrow. #}
+                {{ component('ibexa:expander', {
+                    type: 'chevron',
+                    hasLabel: false,
+                    class: 'ids-expander--has-label',
+                    tabindex: '-1',
+                    'aria-hidden': 'true',
+                }) }}
             </div>
         </div>
     {% endblock %}
-    <div class="ids-dropdown__items-container" id="{{ panel_id }}" hidden>
-        {% if kind != 'chip' %}
+    <div class="ids-dropdown__items-container" id="{{ panel_id }}"{{ html.attributes(panel_attributes|default({})) }} hidden>
+        {% if kind != 'chip' or is_search_visible %}
             <div class="ids-dropdown__search"{{ is_search_visible ? '' : ' hidden' }}>
                 {# The empty "form" keeps the search text out of the form around the dropdown. #}
                 {% set search_label = 'ibexa.dropdown.search.placeholder'|trans({}, 'ibexa_design_system_twig') %}

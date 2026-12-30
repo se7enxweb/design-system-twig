@@ -10,6 +10,16 @@
                 {{- item.label -}}
             </twig:ibexa:chip>
         </twig:block>
+        <twig:block name="more_item_current">
+            <twig:ibexa:chip
+                class="ids-dropdown__selected-item ids-dropdown__selected-item--more"
+                :isDeletable="false"
+                :disabled="disabled"
+                hidden
+            >
+                {{- '+' ~ hidden_count -}}
+            </twig:ibexa:chip>
+        </twig:block>
         <twig:block name="more_item">
             <twig:ibexa:chip
                 class="ids-dropdown__selected-item ids-dropdown__selected-item--more"

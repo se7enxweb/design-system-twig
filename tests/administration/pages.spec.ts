@@ -18,6 +18,8 @@ const PAGES = {
     'content-type-groups': '/contenttypegroup/list',
     'content-types': '/contenttypegroup/1/1',
     'content-type': '/contenttypegroup/1/contenttype/add',
+    section: '/section/view/1',
+    role: '/role/1',
     trash: '/trash/list',
     states: '/state/groups',
     links: '/url-management',
@@ -86,6 +88,8 @@ const checkDropdown = async (name: string): Promise<void> => {
 
     const panel = page.locator('.ids-dropdown__items-container:visible');
 
+    // The style sheet of the administration interface keeps the arrow away from the text
+    await expect(widget.locator('.ids-expander .ids-icon')).toHaveCSS('margin-left', '8px');
     await widget.click();
     await expect(panel).toHaveCount(1);
     await expect(panel).toBeInViewport({ ratio: 1 });
@@ -119,21 +123,42 @@ test('login', async ({ browser }) => {
     page = signedIn;
 });
 
-test('content', async () => {
-    await page.goto(`${ADMIN}/dashboard`);
+/** Opens the first page of this kind that is linked on another page. */
+const openLink = async (start: string, pattern: RegExp): Promise<void> => {
+    await page.goto(`${ADMIN}${start}`);
 
-    const address = await page.locator('a[href*="/view/content/"]').first().getAttribute('href');
-    const response = await page.goto(address ?? '');
-    const knownFault = process.env['CONTENT_PAGE_FAULT'];
-
-    if (knownFault) {
-        await expect(page.getByText(knownFault)).toBeVisible();
-
-        return;
-    }
+    const addresses = await page.locator('a[href]').evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
+    const response = await page.goto(addresses.find((address) => pattern.test(address)) ?? 'missing');
 
     expect(response?.status()).toBe(200);
+};
+
+test('content type', async () => {
+    await openLink('/contenttypegroup/1/1', /\/contenttype\/\d+$/);
+    await checkPage('content-type-view');
+});
+
+test('content', async () => {
+    await openLink('/dashboard', /\/view\/content\/\d+/);
     await checkPage('content');
+
+    // Every tab of the content item is part of this page; a wide window shows them all
+    await page.setViewportSize({ width: 2400, height: 1000 });
+    const tabs = page.locator('.ibexa-tabs').first().locator('[role="tab"]:visible');
+    const count = await tabs.count();
+
+    expect(count).toBeGreaterThan(3);
+
+    for (let index = 0; index < count; index++) {
+        const id = await tabs.nth(index).getAttribute('id');
+
+        await tabs.nth(index).click();
+        await expect(page.locator(`[role="tabpanel"][aria-labelledby="${id}"]`)).toBeVisible();
+        await saveScreenshot(`content-${id}`);
+    }
+
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    expect(errors).toEqual([]);
 });
 
 for (const [name, address] of Object.entries(PAGES)) {

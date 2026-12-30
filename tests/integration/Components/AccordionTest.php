@@ -36,6 +36,7 @@ final class AccordionTest extends ComponentTestCase
         );
         self::assertSame(['Show', 'Hide', 'true'], $expander->extract(['data-expand-label', 'data-collapse-label', 'aria-expanded'])[0]);
         self::assertSame('Hide', $expander->text());
+        self::assertSame(['ids-btn__icon', 'ids-btn__label'], $expander->children()->extract(['class']));
         self::assertStringEndsWith('#arrow-chevron-down', (string)$expander->filter('use')->attr('xlink:href'));
     }
 

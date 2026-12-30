@@ -70,6 +70,7 @@ final class InputTextTest extends ComponentTestCase
         self::assertCount(1, $actions->eq(1)->filter('button.ids-input-text__password-toggler[title][aria-label]'));
         self::assertNull($actions->eq(1)->filter('.ids-input-text__password-icon--show')->attr('hidden'));
         self::assertNotNull($actions->eq(1)->filter('.ids-input-text__password-icon--hide')->attr('hidden'));
+        self::assertCount(2, $actions->eq(1)->filter('.ids-icon--tiny'));
         self::assertClasses('ids-input-text__action ids-input-text__action--custom', $actions->eq(2));
         self::assertSame('<b>Own</b>', $actions->eq(2)->html());
 
