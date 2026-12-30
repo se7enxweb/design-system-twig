@@ -1,0 +1,127 @@
+name: Administration interface
+
+# Installs a complete project with this checkout, builds its scripts and styles and opens the administration interface
+
+on:
+    push:
+        branches:
+            - '[0-9]+.x'
+            - 'replacement-*'
+    pull_request: ~
+    workflow_dispatch: ~
+
+permissions:
+    contents: read
+
+env:
+    COMPOSER_NO_INTERACTION: 1
+    COMPOSER_MEMORY_LIMIT: -1
+    COMPOSER_PROCESS_TIMEOUT: 1800
+    IBEXA_ENCORE_MINIMIZER_PARALLEL: 2
+
+jobs:
+    administration:
+        name: ${{ matrix.project }}, PHP ${{ matrix.php }}
+        runs-on: ubuntu-26.04
+        timeout-minutes: 60
+
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - project: exponential-platform-legacy
+                      type: exponential-oss
+                      php: '8.4'
+                      settings: generated
+                    - project: exponential-platform-nexus
+                      type: exponential-media
+                      php: '8.5'
+                      settings: minimal
+
+        defaults:
+            run:
+                working-directory: project
+
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  path: package
+
+            - uses: actions/checkout@v7
+              with:
+                  repository: se7enxweb/${{ matrix.project }}
+                  ref: 6.x
+                  path: project
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+                  extensions: gd, curl, intl, xsl, xml, mbstring, zip, sodium, pdo_sqlite, sqlite3
+                  ini-values: memory_limit=-1, date.timezone=UTC
+
+            - uses: actions/setup-node@v6
+              with:
+                  node-version: '24'
+
+            - name: Use this checkout
+              run: |
+                  php ../package/tests/administration/prepare.php "$PWD" "$GITHUB_WORKSPACE/package"
+                  composer update se7enxweb/design-system-twig --no-install --no-scripts --no-progress
+                  jq -e '.packages[] | select(.name == "se7enxweb/design-system-twig") | .dist.type == "path"' composer.lock
+                  jq -e '[.packages[], ."packages-dev"[] | select(.name == "ibexa/design-system-twig")] == []' composer.lock
+
+            - name: Install the project
+              run: |
+                  # The media site keeps its files here; a fresh checkout has only the link to it
+                  mkdir -p src/LegacyRoot/var/site/storage
+                  composer install --no-progress
+                  cmp vendor/se7enxweb/design-system-twig/composer.json ../package/composer.json
+                  php bin/console exponential:install ${{ matrix.type }}
+
+            - name: Install the frontend packages
+              run: |
+                  corepack enable || npm install --global yarn@1.22.22
+                  yarn install --non-interactive --no-progress
+                  grep -A2 '^"@ibexa/frontend-config@' yarn.lock
+                  ! grep 'github.com/ibexa/frontend-config' yarn.lock
+
+            - name: Write the TypeScript settings
+              run: |
+                  if [ "${{ matrix.settings }}" = generated ]; then
+                      yarn ibexa-generate-tsconfig --use-relative-paths
+                  else
+                      cp ../package/tests/administration/tsconfig.ibexa.json .
+                  fi
+
+            - name: Build the administration interface
+              run: |
+                  php bin/console bazinga:js-translation:dump public/assets --merge-domains
+                  php bin/console ibexa:encore:compile --frontend-configs-name ibexa,internals,libs,richtext
+                  test -f public/assets/ibexa/build/entrypoints.json
+
+            - name: Build the project
+              run: php bin/console ibexa:encore:compile
+
+            - name: Install the browser
+              working-directory: package
+              run: |
+                  npm ci --ignore-scripts
+                  npx playwright install --with-deps chromium
+
+            - name: Open the administration interface
+              run: |
+                  PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8000 -t public ../package/tests/administration/router.php > server.log 2>&1 &
+                  cd ../package
+                  npx playwright test --config tests/administration/playwright.config.ts
+
+            - name: Show the log of the project
+              if: failure()
+              run: tail -n 60 var/log/*.log server.log | cut -c1-600 || true
+
+            - uses: actions/upload-artifact@v6
+              if: always()
+              with:
+                  name: screenshots-${{ matrix.project }}
+                  path: package/var/administration
+                  if-no-files-found: ignore

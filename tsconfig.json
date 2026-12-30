@@ -16,5 +16,5 @@
         "types": ["node"],
         "noEmit": true
     },
-    "include": ["src/bundle/Resources/public/ts", "tests/browser", "playwright.config.ts"]
+    "include": ["src/bundle/Resources/public/ts", "tests/browser", "tests/administration/*.ts", "playwright.config.ts"]
 }
