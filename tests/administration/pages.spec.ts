@@ -6,28 +6,39 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 
+/** First part of the addresses, the name of the siteaccess of the administration interface. */
+const ADMIN = `/${process.env['ADMIN_SITEACCESS'] ?? 'admin'}`;
+
 const PAGES = {
-    dashboard: '/admin/dashboard',
-    content: '/admin/view/content/52/full/1/2',
-    sections: '/admin/section/list',
-    languages: '/admin/language/list',
-    roles: '/admin/role/list',
-    policy: '/admin/role/1/policy/create',
-    'content-type-groups': '/admin/contenttypegroup/list',
-    'content-types': '/admin/contenttypegroup/1/1',
-    'content-type': '/admin/contenttypegroup/1/contenttype/add',
-    trash: '/admin/trash/list',
-    states: '/admin/state/groups',
-    links: '/admin/url-management',
-    bookmarks: '/admin/bookmark/list',
-    drafts: '/admin/contentdraft/list',
-    settings: '/admin/user/settings/list',
-    notifications: '/admin/notifications/render/all',
-    search: '/admin/search?search%5Bquery%5D=a',
+    dashboard: '/dashboard',
+    sections: '/section/list',
+    languages: '/language/list',
+    roles: '/role/list',
+    policy: '/role/1/policy/create',
+    'content-type-groups': '/contenttypegroup/list',
+    'content-types': '/contenttypegroup/1/1',
+    'content-type': '/contenttypegroup/1/contenttype/add',
+    trash: '/trash/list',
+    states: '/state/groups',
+    links: '/url-management',
+    bookmarks: '/bookmark/list',
+    drafts: '/contentdraft/list',
+    settings: '/user/settings/list',
+    notifications: '/notifications/render/all',
+    search: '/search?search%5Bquery%5D=a',
 };
 
 let page: Page;
 let errors: string[] = [];
+
+/** Runs again after a failed test, which ends the session of the browser. */
+const signIn = async (): Promise<void> => {
+    await page.goto(`${ADMIN}/login`);
+    await page.locator('input[name="_username"]').fill('admin');
+    await page.locator('input[name="_password"]').fill('publish');
+    await page.locator('button[type="submit"]').click();
+    await expect(page).toHaveURL(new RegExp(`${ADMIN}/dashboard`));
+};
 
 test.beforeAll(async ({ browser }) => {
     page = await browser.newPage();
@@ -37,6 +48,7 @@ test.beforeAll(async ({ browser }) => {
             errors.push(`${message.text()} ${message.location().url}`);
         }
     });
+    await signIn();
 });
 
 test.beforeEach(() => {
@@ -82,30 +94,46 @@ const checkDropdown = async (name: string): Promise<void> => {
     await expect(panel).toHaveCount(0);
 };
 
-test('login', async () => {
-    await page.goto('/admin/login');
+/** The page is the wanted one and not the form to sign in, its components work, and no script has failed. */
+const checkPage = async (name: string): Promise<void> => {
+    await page.waitForLoadState('load');
+    await saveScreenshot(name);
+    await expect(page.locator('input[name="_password"]')).toHaveCount(0);
+
+    const used = await checkComponents();
+    console.log(`${name}: ${used.join(' ')}`);
+    expect(used).toContain('ids-icon');
+
+    await checkDropdown(name);
+    expect(errors).toEqual([]);
+};
+
+test('login', async ({ browser }) => {
+    const signedIn = page;
+
+    page = await browser.newPage();
+    await page.goto(`${ADMIN}/login`);
     await saveScreenshot('login');
     expect(await checkComponents()).toContain('ids-input-text');
+    await page.close();
+    page = signedIn;
+});
 
-    await page.locator('input[name="_username"]').fill('admin');
-    await page.locator('input[name="_password"]').fill('publish');
-    await page.locator('button[type="submit"]').click();
-    await expect(page).toHaveURL(/\/admin\/dashboard/);
-    expect(errors).toEqual([]);
+test('content', async () => {
+    await page.goto(`${ADMIN}/dashboard`);
+
+    const address = await page.locator('a[href*="/view/content/"]').first().getAttribute('href');
+    const response = await page.goto(address ?? '');
+
+    expect(response?.status()).toBe(200);
+    await checkPage('content');
 });
 
 for (const [name, address] of Object.entries(PAGES)) {
     test(name, async () => {
-        const response = await page.goto(address);
-        await page.waitForLoadState('load');
-        await saveScreenshot(name);
+        const response = await page.goto(`${ADMIN}${address}`);
+
         expect(response?.status()).toBe(200);
-
-        const used = await checkComponents();
-        console.log(`${name}: ${used.join(' ')}`);
-        expect(used).toContain('ids-icon');
-
-        await checkDropdown(name);
-        expect(errors).toEqual([]);
+        await checkPage(name);
     });
 }

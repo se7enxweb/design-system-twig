@@ -33,10 +33,12 @@ jobs:
                       type: exponential-oss
                       php: '8.4'
                       settings: generated
+                      siteaccess: admin
                     - project: exponential-platform-nexus
                       type: exponential-media
                       php: '8.5'
                       settings: minimal
+                      siteaccess: adminui
 
         defaults:
             run:
@@ -110,6 +112,8 @@ jobs:
                   npx playwright install --with-deps chromium
 
             - name: Open the administration interface
+              env:
+                  ADMIN_SITEACCESS: ${{ matrix.siteaccess }}
               run: |
                   PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8000 -t public ../package/tests/administration/router.php > server.log 2>&1 &
                   cd ../package
