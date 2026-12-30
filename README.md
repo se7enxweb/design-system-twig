@@ -4,7 +4,9 @@ The controls of the Exponential Platform administration interface as
 [Twig components](https://symfony.com/bundles/ux-twig-component/current/index.html): buttons, fields, dropdowns, tabs,
 alerts and more, with the browser scripts that belong to them.
 
-This package has no style sheet and no icons. Both come with the assets of the administration interface.
+This package has no style sheet and no icons. Both come with the assets of the administration interface, and so does
+[Popper](https://popper.js.org/), which places the lists of the dropdowns. Composer installs these assets as a requirement
+of this package; `package.json` and the TypeScript settings of the project need no entry for them.
 
 ## Installation
 

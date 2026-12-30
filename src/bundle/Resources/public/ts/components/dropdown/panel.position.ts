@@ -3,6 +3,8 @@
  * @license GNU General Public License v2.0 (or any later version)
  */
 
+/// <reference path="../../types/popper.d.ts" />
+
 import { createPopper } from '@popperjs/core';
 import type { Instance, Modifier } from '@popperjs/core';
 
