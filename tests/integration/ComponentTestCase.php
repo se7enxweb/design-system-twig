@@ -11,7 +11,6 @@ namespace Ibexa\Tests\Integration\DesignSystemTwig;
 use Ibexa\Tests\Integration\DesignSystemTwig\Kernel\TestKernel;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DomCrawler\Crawler;
-use Twig\Environment;
 use Twig\Error\RuntimeError;
 
 abstract class ComponentTestCase extends TestCase
@@ -39,10 +38,7 @@ abstract class ComponentTestCase extends TestCase
             self::$kernel->boot();
         }
 
-        $twig = self::$kernel->getContainer()->get('test.service_container')->get('twig');
-        self::assertInstanceOf(Environment::class, $twig);
-
-        return trim($twig->createTemplate($template)->render($context));
+        return trim(self::$kernel->getTwig()->createTemplate($template)->render($context));
     }
 
     /**

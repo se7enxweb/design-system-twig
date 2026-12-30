@@ -46,6 +46,20 @@ export const openPage = async (page: Page, name: string, scripts: Script[] = ['a
     }
 };
 
+/** Collects the errors and the console messages of the page, but not those about icons, which a page from a file cannot load. */
+export const collectMessages = (page: Page): string[] => {
+    const messages: string[] = [];
+
+    page.on('pageerror', ({ message }) => messages.push(message));
+    page.on('console', (message) => {
+        if (!message.text().startsWith('Unsafe attempt to load URL')) {
+            messages.push(message.text());
+        }
+    });
+
+    return messages;
+};
+
 /** Gives the events since the last call. */
 export const takeEvents = (page: Page): Promise<string[]> => page.evaluate(() => window.events.splice(0));
 

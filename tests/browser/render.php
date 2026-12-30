@@ -11,7 +11,6 @@ declare(strict_types=1);
  */
 
 use Ibexa\Tests\Integration\DesignSystemTwig\Kernel\TestKernel;
-use Twig\Environment;
 
 require dirname(__DIR__, 2) . '/vendor/autoload.php';
 
@@ -22,12 +21,11 @@ if (!is_dir($target)) {
 
 $kernel = new TestKernel();
 $kernel->boot();
-$twig = $kernel->getContainer()->get('test.service_container')->get('twig');
-assert($twig instanceof Environment);
+$twig = $kernel->getTwig();
 
-foreach (glob(__DIR__ . '/pages/*.html.twig') as $file) {
+foreach (glob(__DIR__ . '/pages/*.html.twig') ?: [] as $file) {
     // The Encore scripts of the test build do not exist; the tests load their own
-    $html = preg_replace('#<script src="/build/.*?</script>#', '', $twig->createTemplate(file_get_contents($file))->render());
+    $html = preg_replace('#<script src="/build/.*?</script>#', '', $twig->createTemplate((string)file_get_contents($file))->render());
     $page = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Test</title><style>'
         . file_get_contents(__DIR__ . '/page.css') . '</style></head><body>' . $html . '</body></html>';
 

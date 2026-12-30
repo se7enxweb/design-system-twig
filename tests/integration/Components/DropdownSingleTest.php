@@ -123,8 +123,8 @@ final class DropdownSingleTest extends ComponentTestCase
         );
         self::assertCount(1, $list->filter('.ids-dropdown__group .ids-dropdown__group[data-group-id="inner"] .ids-dropdown__item[data-id="3"]'));
 
-        $labelIds = $list->filter('.ids-dropdown__group-label')->extract(['id']);
-        self::assertSame($labelIds, array_values(array_unique($labelIds)));
+        $labelIds = $list->filter('.ids-dropdown__group-label')->each(static fn (Crawler $label): string => (string)$label->attr('id'));
+        self::assertSame($labelIds, array_unique($labelIds));
         self::assertEqualsCanonicalizing($labelIds, $list->filter('.ids-dropdown__group')->extract(['aria-labelledby']));
     }
 

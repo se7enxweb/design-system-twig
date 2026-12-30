@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Ibexa\Tests\Integration\DesignSystemTwig\Components;
 
 use Ibexa\Tests\Integration\DesignSystemTwig\ComponentTestCase;
+
 final class ToggleButtonTest extends ComponentTestCase
 {
     public function testCheckedToggle(): void

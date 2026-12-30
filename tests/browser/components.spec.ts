@@ -84,7 +84,7 @@ test('animates an accordion, also when it changes its mind', async ({ page }) =>
 
 test('finishes an accordion inside a hidden element', async ({ page }) => {
     await openPage(page, 'components');
-    await page.locator('#form').evaluate((form) => {
+    await page.locator('#form').evaluate((form: HTMLElement) => {
         form.hidden = true;
         form.querySelector<HTMLElement>('.ids-expander')!.click();
     });
@@ -165,11 +165,17 @@ test('clears a text field and sends the form', async ({ page }) => {
     expect(space).toBe(await page.locator('#text .ids-input-text__actions').evaluate((element: HTMLElement) => element.offsetWidth));
     expect(space).toBeGreaterThan(10);
 
+    await page.evaluate(() => {
+        document.addEventListener('submit', (event) => {
+            event.preventDefault();
+            window.events.push('submit');
+        });
+    });
     await clearButton.click();
     await expect(input).toHaveValue('');
     await expect(input).toBeFocused();
     await expect(clearButton).toBeHidden();
-    await expect(page).toHaveURL(/#sent$/);
+    expect(await takeEvents(page)).toEqual(['submit']);
 });
 
 test('changes the value and the error state of a text field', async ({ page }) => {

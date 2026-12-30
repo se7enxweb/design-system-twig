@@ -32,7 +32,7 @@ test('chooses an item in a single dropdown', async ({ page }) => {
     await expect(panel).toBeHidden();
     await expect(widget).toBeFocused();
     await expect(widget).toHaveAttribute('aria-expanded', 'false');
-    await expect(widget).toHaveText('Three');
+    await expect(widget).toHaveText('Three', { useInnerText: true });
     await expect(items.filter({ hasText: 'Three' })).toHaveAttribute('aria-pressed', 'true');
     await expect(dropdown.locator('.ids-dropdown__item--selected')).toHaveCount(1);
     expect(await getSelectedValues(dropdown)).toEqual(['3']);
@@ -49,12 +49,12 @@ test('shows the placeholder for an unknown value', async ({ page }) => {
     const { dropdown, items, widget } = getParts(page, 'unknown');
 
     expect(await getSelectedValues(dropdown)).toEqual([]);
-    await expect(widget).toHaveText('Select an item');
+    await expect(widget).toHaveText('Select an item', { useInnerText: true });
 
     await widget.click();
     await items.first().click();
     expect(await getSelectedValues(dropdown)).toEqual(['1']);
-    await expect(widget).toHaveText('One');
+    await expect(widget).toHaveText('One', { useInnerText: true });
 });
 
 test('follows a change of the select element', async ({ page }) => {
@@ -62,7 +62,7 @@ test('follows a change of the select element', async ({ page }) => {
     const { dropdown, widget } = getParts(page, 'single');
 
     await dropdown.locator('select').selectOption('1', { force: true });
-    await expect(widget).toHaveText('One');
+    await expect(widget).toHaveText('One', { useInnerText: true });
 });
 
 test('chooses items in a multi dropdown and deletes a chip', async ({ page }) => {
@@ -149,7 +149,7 @@ test('works with the keyboard alone', async ({ page }) => {
     await page.keyboard.press('Space');
     await expect(panel).toBeHidden();
     await expect(widget).toBeFocused();
-    await expect(widget).toHaveText('Lemon');
+    await expect(widget).toHaveText('Lemon', { useInnerText: true });
     expect(await getSelectedValues(dropdown)).toEqual(['lemon']);
     expect(await takeEvents(page)).toEqual(['change']);
 
@@ -179,7 +179,7 @@ test('does not open while it is disabled', async ({ page }) => {
     await openPage(page, 'dropdowns');
     const { dropdown, panel, widget } = getParts(page, 'disabled');
 
-    await widget.click();
+    await widget.click({ force: true });
     await expect(panel).toBeHidden();
 
     await dropdown.locator('select').evaluate((select: HTMLSelectElement) => (select.disabled = false));

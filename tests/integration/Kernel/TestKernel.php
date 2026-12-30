@@ -16,9 +16,11 @@ use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\TwigBundle\TwigBundle;
 use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpKernel\Kernel;
 use Symfony\UX\TwigComponent\TwigComponentBundle;
 use Symfony\WebpackEncoreBundle\WebpackEncoreBundle;
+use Twig\Environment;
 
 final class TestKernel extends Kernel
 {
@@ -88,6 +90,16 @@ final class TestKernel extends Kernel
                 $container->loadFromExtension($extension, $config);
             }
         });
+    }
+
+    public function getTwig(): Environment
+    {
+        $container = $this->getContainer()->get('test.service_container');
+        assert($container instanceof ContainerInterface);
+        $twig = $container->get('twig');
+        assert($twig instanceof Environment);
+
+        return $twig;
     }
 
     public function getProjectDir(): string

@@ -5,12 +5,10 @@
 
 import { expect, test } from '@playwright/test';
 
-import { loadScript, openPage, takeEvents } from './support';
+import { collectMessages, loadScript, openPage, takeEvents } from './support';
 
 test('starts each element once, whatever is loaded in whatever order', async ({ page }) => {
-    const errors: string[] = [];
-    page.on('pageerror', ({ message }) => errors.push(message));
-    page.on('console', (message) => errors.push(message.text()));
+    const messages = collectMessages(page);
 
     await openPage(page, 'components', ['expander', 'init', 'accordion', 'init', 'api']);
 
@@ -26,8 +24,8 @@ test('starts each element once, whatever is loaded in whatever order', async ({ 
 
     await expect(page.locator('.toggle-checkbox input')).toBeChecked();
     await expect(page.locator('#accordion')).toHaveClass(/ids-accordion--is-expanded/);
-    expect(await takeEvents(page)).toEqual(['change', 'ids:toggle-button-input:change']);
-    expect(errors).toEqual([]);
+    expect(await takeEvents(page)).toEqual(['ids:toggle-button-input:change', 'change']);
+    expect(messages).toEqual([]);
 });
 
 test('starts added elements', async ({ page }) => {
@@ -65,15 +63,14 @@ test('starts added elements', async ({ page }) => {
 });
 
 test('logs a broken element and starts the others', async ({ page }) => {
-    const logs: string[] = [];
-    page.on('console', (message) => logs.push(message.text()));
+    const messages = collectMessages(page);
 
     await openPage(page, 'dropdowns', ['api']);
     await page.locator('#single .ids-dropdown__items').evaluate((list) => list.remove());
     await loadScript(page, 'init');
 
-    expect(logs).toHaveLength(1);
-    expect(logs[0]).toContain('There is no element ".ids-dropdown__items"');
+    expect(messages).toHaveLength(1);
+    expect(messages[0]).toContain('There is no element ".ids-dropdown__items"');
     await expect(page.locator('#single .ids-dropdown')).not.toHaveAttribute('data-ids-initialized');
     await expect(page.locator('#multi .ids-dropdown')).toHaveAttribute('data-ids-initialized', 'true');
 });
