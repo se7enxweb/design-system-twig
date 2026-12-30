@@ -40,6 +40,7 @@ final class OverflowList extends AbstractComponent
     {
         $resolver->define('items')->default([])->allowedTypes('array[]')->normalize(
             static function (mixed $options, array $items): array {
+                /** @var array<array<mixed>> $items */
                 foreach ($items as $item) {
                     self::checkNames(array_keys($item));
                 }
@@ -49,6 +50,7 @@ final class OverflowList extends AbstractComponent
         );
         $resolver->define('itemTemplateProps')->default([])->allowedTypes('string[]')->normalize(
             static function (mixed $options, array $names): array {
+                /** @var array<string> $names */
                 self::checkNames($names);
 
                 return array_values($names);

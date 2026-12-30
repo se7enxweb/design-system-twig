@@ -34,7 +34,10 @@ abstract class AbstractComponent
     #[PreMount]
     final public function resolveProperties(array $data): array
     {
-        return $this->getResolver()->resolve($data) + $data;
+        /** @var array<string, mixed> $properties */
+        $properties = $this->getResolver()->resolve($data);
+
+        return $properties + $data;
     }
 
     /**

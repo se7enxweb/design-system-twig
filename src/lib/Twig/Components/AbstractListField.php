@@ -97,7 +97,10 @@ abstract class AbstractListField extends AbstractField
 
         $itemResolver = self::createItemResolver();
         $resolver->define('items')->default([])->allowedTypes('array[]')->normalize(
-            static fn (mixed $options, array $items): array => array_map($itemResolver->resolve(...), array_values($items))
+            static function (mixed $options, array $items) use ($itemResolver): array {
+                /** @var array<array<mixed>> $items */
+                return array_map($itemResolver->resolve(...), array_values($items));
+            }
         );
     }
 

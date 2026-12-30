@@ -40,6 +40,11 @@ abstract class AbstractMultiDropdown extends AbstractDropdown
                 $ids,
                 static fn (mixed $id): bool => is_string($id) || is_int($id)
             ))
-            ->normalize(static fn (mixed $options, array $ids): array => array_map(strval(...), array_values($ids)));
+            ->normalize(
+                static function (mixed $options, array $ids): array {
+                    /** @var array<int|string> $ids */
+                    return array_map(strval(...), array_values($ids));
+                }
+            );
     }
 }

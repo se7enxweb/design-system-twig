@@ -57,7 +57,7 @@ final class Icon extends AbstractComponent
                     return $path;
                 }
 
-                if (trim((string)$options['name']) === '') {
+                if (!is_string($options['name']) || trim($options['name']) === '') {
                     throw new MissingOptionsException('An icon needs a "name" or a "path".');
                 }
 
