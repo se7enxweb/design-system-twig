@@ -39,8 +39,6 @@ jobs:
                       php: '8.5'
                       settings: minimal
                       siteaccess: adminui
-                      # The content page needs the version after 3.0.0; take this line out when it is published
-                      admin-ui-extra: fix/twig-calls-of-line-6
 
         defaults:
             run:
