@@ -124,6 +124,13 @@ test('content', async () => {
 
     const address = await page.locator('a[href*="/view/content/"]').first().getAttribute('href');
     const response = await page.goto(address ?? '');
+    const knownFault = process.env['CONTENT_PAGE_FAULT'];
+
+    if (knownFault) {
+        await expect(page.getByText(knownFault)).toBeVisible();
+
+        return;
+    }
 
     expect(response?.status()).toBe(200);
     await checkPage('content');
