@@ -1,17 +1,17 @@
 {
-    "name": "design-system-twig",
-    "repository": "git@github.com:ibexa/design-system-twig.git",
+    "name": "design-system-twig-tests",
+    "description": "Tools to check the scripts of this package. Projects do not install them.",
     "private": true,
-    "devDependencies": {
-        "@ibexa/design-system": "https://github.com/ibexa/design-system",
-        "@ibexa/eslint-config": "https://github.com/ibexa/eslint-config-ibexa#~v2.0.0",
-        "@ibexa/ts-config": "https://github.com/ibexa/ts-config-ibexa#~v1.1.0"
-    },
+    "license": "GPL-2.0-or-later",
     "scripts": {
-        "test": "yarn prettier-test && yarn eslint-test",
-        "fix": "yarn prettier-test --write && yarn eslint-test --fix",
-        "eslint-test": "eslint \"./src/bundle/Resources/**/*.{js,ts}\" \"./src/bundle/ui-dev/**/*.{js,ts,tsx}\" --no-error-on-unmatched-pattern",
-        "prettier-test": "yarn prettier \"./src/bundle/Resources/**/*.{js,ts,scss}\" \"./src/bundle/ui-dev/**/*.{js,ts,tsx}\" --check --no-error-on-unmatched-pattern"
+        "check-types": "tsc",
+        "test": "php tests/browser/render.php && playwright test"
     },
-    "packageManager": "yarn@1.22.22"
+    "devDependencies": {
+        "@playwright/test": "1.52.0",
+        "@popperjs/core": "^2.11.8",
+        "@types/node": "^22.0.0",
+        "esbuild": "^0.25.0",
+        "typescript": "^5.8.0"
+    }
 }

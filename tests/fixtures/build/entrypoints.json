@@ -1,0 +1,6 @@
+{
+    "entrypoints": {
+        "ibexa-design-system-accordion-js": {"js": ["/build/runtime.js", "/build/accordion.js"]},
+        "ibexa-design-system-expander-js": {"js": ["/build/runtime.js", "/build/expander.js"]}
+    }
+}
