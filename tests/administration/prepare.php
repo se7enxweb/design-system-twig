@@ -7,7 +7,8 @@
 declare(strict_types=1);
 
 /*
- * Started in the root folder of a project: lets it use this checkout, the frontend configuration of its branch, and SQLite.
+ * Started in the root folder of a project: lets it use this checkout, the frontend configuration of its branch, a
+ * checkout of ibexa-admin-ui-extra if there is one, and SQLite.
  */
 
 $change = static function (string $file, callable $change): void {
@@ -23,6 +24,14 @@ $change('composer.json', static function (stdClass $data): void {
         'url' => dirname(__DIR__, 2),
         'options' => ['symlink' => false, 'versions' => ['se7enxweb/design-system-twig' => '6.0.x-dev']],
     ]];
+
+    if (is_dir('../admin-ui-extra')) {
+        $data->repositories[] = [
+            'type' => 'path',
+            'url' => '../admin-ui-extra',
+            'options' => ['symlink' => false, 'versions' => ['se7enxweb/ibexa-admin-ui-extra' => '3.0.1']],
+        ];
+    }
 });
 
 $change('package.json', static function (stdClass $data): void {

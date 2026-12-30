@@ -39,9 +39,8 @@ jobs:
                       php: '8.5'
                       settings: minimal
                       siteaccess: adminui
-                      # se7enxweb/ibexa-admin-ui-extra 3.0.0 calls a Twig function that the administration interface no
-                      # longer has. Remove this line when the job fails because the package has been corrected.
-                      content-page-fault: Unknown "ibexa_render_component_group" function
+                      # The content page needs the version after 3.0.0; take this line out when it is published
+                      admin-ui-extra: fix/twig-calls-of-line-6
 
         defaults:
             run:
@@ -58,6 +57,13 @@ jobs:
                   ref: 6.x
                   path: project
 
+            - uses: actions/checkout@v7
+              if: matrix.admin-ui-extra
+              with:
+                  repository: se7enxweb/ibexa-admin-ui-extra
+                  ref: ${{ matrix.admin-ui-extra }}
+                  path: admin-ui-extra
+
             - uses: shivammathur/setup-php@v2
               with:
                   php-version: ${{ matrix.php }}
@@ -72,7 +78,7 @@ jobs:
             - name: Use this checkout
               run: |
                   php ../package/tests/administration/prepare.php
-                  composer update se7enxweb/design-system-twig --no-install --no-scripts --no-progress
+                  composer update se7enxweb/design-system-twig ${{ matrix.admin-ui-extra && 'se7enxweb/ibexa-admin-ui-extra' }} --no-install --no-scripts --no-progress
                   jq -e '.packages[] | select(.name == "se7enxweb/design-system-twig") | .dist.type == "path"' composer.lock
                   jq -e '[.packages[], ."packages-dev"[] | select(.name == "ibexa/design-system-twig")] == []' composer.lock
 
@@ -82,6 +88,9 @@ jobs:
                   mkdir -p src/LegacyRoot/var/site/storage
                   composer install --no-progress
                   cmp vendor/se7enxweb/design-system-twig/composer.json ../package/composer.json
+                  if [ -d ../admin-ui-extra ]; then
+                      diff -r vendor/se7enxweb/ibexa-admin-ui-extra/bundle ../admin-ui-extra/bundle
+                  fi
                   php bin/console exponential:install ${{ matrix.type }}
 
             - name: Install the frontend packages
@@ -117,7 +126,6 @@ jobs:
             - name: Open the administration interface
               env:
                   ADMIN_SITEACCESS: ${{ matrix.siteaccess }}
-                  CONTENT_PAGE_FAULT: ${{ matrix.content-page-fault }}
               run: |
                   PHP_CLI_SERVER_WORKERS=4 php -S 127.0.0.1:8000 -t public ../package/tests/administration/router.php > server.log 2>&1 &
                   cd ../package
