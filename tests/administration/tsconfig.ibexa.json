@@ -1,0 +1,18 @@
+{
+    "compilerOptions": {
+        "strict": true,
+        "target": "ES2022",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "lib": ["DOM", "DOM.Iterable", "ES2022"],
+        "jsx": "react",
+        "allowJs": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "paths": {
+            "@ibexa-admin-ui/*": ["./vendor/se7enxweb/admin-ui/*"],
+            "@ibexa-admin-ui-modules/*": ["./vendor/se7enxweb/admin-ui/src/bundle/ui-dev/src/modules/*"],
+            "@ibexa-design-system/*": ["./vendor/se7enxweb/design-system-twig/*"]
+        }
+    }
+}

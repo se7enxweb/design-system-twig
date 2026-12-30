@@ -1,0 +1,32 @@
+<form id="form" action="#sent">
+    <twig:ibexa:accordion id="accordion" expanderExpandLabel="Open" expanderCollapseLabel="Close">
+        <twig:block name="header">Header</twig:block>
+        <twig:block name="content"><div style="height: 100px">Content</div></twig:block>
+    </twig:ibexa:accordion>
+    <twig:ibexa:alert id="alert" type="info" title="Alert" :isDismissible="true" />
+    <twig:ibexa:chip id="chip">Chip</twig:ibexa:chip>
+    <twig:ibexa:checkbox:input id="checkbox" name="checkbox" :checked="true" />
+    <twig:ibexa:radio_button:input id="radio" name="radio" />
+    <div id="text"><twig:ibexa:input_text:input value="Text" :send_form_after_clearing="true" /></div>
+    <div id="password"><twig:ibexa:input_text:input type="password" value="Secret" /></div>
+    <twig:ibexa:toggle_button:input class="toggle-checkbox" name="toggle" value="1" onLabel="Yes" offLabel="No" />
+    <twig:ibexa:toggle_button:input class="toggle-radio" onLabel="Yes" offLabel="No" :checked="true">
+        <twig:block name="input">
+            <input type="radio" name="active" value="0">
+            <input type="radio" name="active" value="1" checked>
+        </twig:block>
+    </twig:ibexa:toggle_button:input>
+    <twig:ibexa:tabs id="tabs">
+        <twig:ibexa:tabs:tab id="tab-1" label="One" panelId="panel-1" :isSelected="true" />
+        <twig:ibexa:tabs:tab id="tab-2" label="Two" href="#panel-2" panelId="panel-2" />
+        <twig:ibexa:tabs:tab id="tab-3" label="Three" :isDisabled="true" />
+        <twig:ibexa:tabs:tab id="tab-4" label="Four" panelId="panel-4" />
+        <twig:block name="panels">
+            <div id="panel-1">
+                <twig:ibexa:tabs id="inner-tabs"><twig:ibexa:tabs:tab id="inner-tab" label="Inner" :isSelected="true" /></twig:ibexa:tabs>
+            </div>
+            <div id="panel-2" hidden>Two</div>
+            <div id="panel-4" hidden>Four</div>
+        </twig:block>
+    </twig:ibexa:tabs>
+</form>

@@ -1,0 +1,18 @@
+<form>
+    <twig:ibexa:input_text:field id="name" name="name" value="A" :required="true">
+        <twig:block name="label">Name</twig:block>
+        <twig:block name="helper_text">Hint</twig:block>
+    </twig:ibexa:input_text:field>
+    <twig:ibexa:toggle_button:field id="active" name="active"><twig:block name="label">Active</twig:block></twig:ibexa:toggle_button:field>
+    {% set items = [{id: 'i1', label: 'One', value: '1'}, {id: 'i2', label: 'Two', value: '2'}] %}
+    <twig:ibexa:checkbox:list_field name="boxes[]" :items="items" :value="['2']" />
+    <twig:ibexa:alt_radio:list_field name="tiles" value="t1" :items="[
+        {id: 'r1', label: 'Tile 1', value: 't1'},
+        {id: 'r2', label: 'Tile 2', value: 't2'},
+    ]" />
+    <twig:ibexa:badge id="badge" :value="7" variant="number" size="small" />
+    <twig:ibexa:chip_dropdown id="chip-dropdown" name="chip" label="Sort" :items="[{id: 1, label: 'One'}, {id: 2, label: 'Two'}]" />
+    <div style="width: 100px">
+        <twig:ibexa:filter_dropdown id="filter" type="dashboard" name="filter[]" label="Filter" :items="[{id: 1, label: 'One'}, {id: 2, label: 'Two'}]" />
+    </div>
+</form>

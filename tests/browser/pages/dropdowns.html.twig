@@ -1,0 +1,32 @@
+{% set letters = [] %}
+{% for letter in 'a'..'l' %}
+    {% set letters = letters|merge([{id: letter, label: "Letter #{letter|upper}"}]) %}
+{% endfor %}
+<form>
+    <div id="single">
+        <twig:ibexa:dropdown_single:input name="number" value="2" :items="[
+            {id: 1, label: 'One'},
+            {id: 2, label: 'Two <b>'},
+            {id: 3, label: 'Three'},
+        ]" />
+    </div>
+    <div id="unknown">
+        <twig:ibexa:dropdown_single:input name="unknown" value="9" :items="[{id: 1, label: 'One'}, {id: 2, label: 'Two'}]" />
+    </div>
+    <div id="groups">
+        <twig:ibexa:dropdown_single:input name="group" :maxVisibleItems="3" :items="[
+            {id: '', label: 'None'},
+            {label: 'Fruit', items: [
+                {id: 'apple', label: 'Apple'},
+                {label: 'Citrus', items: [{id: 'lemon', label: 'Lemon'}]},
+            ]},
+            {label: 'Trees', items: [{id: 'oak', label: 'Oak'}]},
+        ]" />
+    </div>
+    <div id="multi" style="width: 600px">
+        <twig:ibexa:dropdown_multi:input name="letters[]" :value="['b']" :items="letters" :maxVisibleItems="5" />
+    </div>
+    <div id="disabled">
+        <twig:ibexa:dropdown_single:input name="disabled" :disabled="true" :items="[{id: 1, label: 'One'}]" />
+    </div>
+</form>
