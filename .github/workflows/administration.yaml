@@ -22,7 +22,7 @@ env:
 jobs:
     administration:
         name: ${{ matrix.project }}, PHP ${{ matrix.php }}
-        runs-on: ubuntu-26.04
+        runs-on: ubuntu-24.04
         timeout-minutes: 60
 
         strategy:
@@ -66,7 +66,7 @@ jobs:
 
             - name: Use this checkout
               run: |
-                  php ../package/tests/administration/prepare.php "$PWD" "$GITHUB_WORKSPACE/package"
+                  php ../package/tests/administration/prepare.php
                   composer update se7enxweb/design-system-twig --no-install --no-scripts --no-progress
                   jq -e '.packages[] | select(.name == "se7enxweb/design-system-twig") | .dist.type == "path"' composer.lock
                   jq -e '[.packages[], ."packages-dev"[] | select(.name == "ibexa/design-system-twig")] == []' composer.lock
