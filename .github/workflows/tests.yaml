@@ -4,11 +4,15 @@ on:
     push:
         branches:
             - '[0-9]+.x'
+            - 'replacement-*'
     pull_request: ~
     workflow_dispatch: ~
 
 permissions:
     contents: read
+
+env:
+    COMPOSER_ROOT_VERSION: 6.0.x-dev
 
 jobs:
     php:
