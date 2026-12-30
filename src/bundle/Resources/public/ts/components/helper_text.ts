@@ -9,7 +9,7 @@ import { createFromTemplate, queryRequired } from '../helpers/dom';
 /** A hint below a field, which can give way to an error message. */
 export class HelperText extends Component {
     private readonly content = queryRequired(this.getContainer(), '.ids-helper-text__content-wrapper');
-    private defaultMessage = this.content.textContent ?? '';
+    private defaultContent: (Node | string)[] = [...this.content.childNodes];
 
     setHasError(hasError: boolean): void {
         const container = this.getContainer();
@@ -21,7 +21,7 @@ export class HelperText extends Component {
         container.classList.toggle('ids-helper-text--default', !hasError);
 
         if (template && icon) {
-            icon.replaceWith(createFromTemplate(template, {}));
+            icon.replaceWith(createFromTemplate<SVGElement>(template, {}));
         }
     }
 
@@ -31,11 +31,11 @@ export class HelperText extends Component {
 
     /** Changes the text for the time without an error. */
     setDefaultMessage(message: string): void {
-        this.defaultMessage = message;
+        this.defaultContent = [message];
     }
 
     changeToDefaultMessage(): void {
-        this.setMessage(this.defaultMessage);
+        this.content.replaceChildren(...this.defaultContent);
     }
 
     protected override start(): void {

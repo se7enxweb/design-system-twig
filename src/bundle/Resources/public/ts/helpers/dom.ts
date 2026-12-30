@@ -24,7 +24,7 @@ export const queryRequired = <T extends HTMLElement = HTMLElement>(parent: Paren
 };
 
 /** Creates the element of a pattern. Every "{{ name }}" becomes the escaped value of that name. */
-export const createFromTemplate = (template: HTMLTemplateElement, values: Record<string, string | number>): HTMLElement => {
+export const createFromTemplate = <T extends Element = HTMLElement>(template: HTMLTemplateElement, values: Record<string, string | number>): T => {
     const holder = document.createElement('template');
 
     holder.innerHTML = template.innerHTML.replace(/\{\{ (\w+) \}\}/g, (pattern, name: string) => {
@@ -35,9 +35,9 @@ export const createFromTemplate = (template: HTMLTemplateElement, values: Record
 
     const element = holder.content.firstElementChild;
 
-    if (!(element instanceof HTMLElement)) {
+    if (!element) {
         throw new Error('The template has no element.');
     }
 
-    return document.importNode(element, true);
+    return document.importNode(element, true) as T;
 };
